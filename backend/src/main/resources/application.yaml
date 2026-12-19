@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: dropcart
+
+dropcart: 
+  system:
+    name: dropcart
+    version: @project.version@
+    environment: local
