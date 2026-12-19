@@ -30,7 +30,7 @@ public class SystemInfoControllerTest {
     MockMvc mockMvc;
 
     @TestConfiguration
-    static class FixedCLock {
+    static class FixedClock {
 
         @Bean
         Clock clock() {

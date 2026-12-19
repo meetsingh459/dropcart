@@ -5,5 +5,5 @@ spring:
 dropcart: 
   system:
     name: dropcart
-    version: 0.0.1
+    version: @project.version@
     environment: local

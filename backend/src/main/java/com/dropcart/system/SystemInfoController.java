@@ -8,7 +8,7 @@ import java.time.Clock;
 import java.time.Instant;
 
 @RestController
-@RequestMapping("/api/v1/system/info")
+@RequestMapping("/api/v1/system")
 class SystemInfoController {
 
     private final SystemInfoProperties properties;
@@ -19,7 +19,7 @@ class SystemInfoController {
         this.clock = clock;
     }
 
-    @GetMapping
+    @GetMapping("/info")
     SystemInfoResponse get() {
         return new SystemInfoResponse(properties.name(), properties.version(), properties.environment(), Instant.now(clock));
     }
