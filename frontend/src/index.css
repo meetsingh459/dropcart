@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens: the single source for colour, type, spacing and motion.
+ * Tailwind turns each token into utilities (e.g. --color-lime -> bg-lime, text-lime).
+ * Contrast (WCAG) on --color-ink: paper 17.4:1, muted 7.8:1, lime 16.7:1, danger 7.0:1.
+ * On --color-ink-raised: paper 16.1:1, muted 7.2:1, lime 15.5:1, danger 6.5:1.
+ */
+@theme {
+  /* Colour: replace Tailwind's default palette entirely so only tokens are used. */
+  --color-*: initial;
+  --color-ink: #0b0b0c; /* page background, near-black */
+  --color-ink-raised: #151517; /* cards, panels */
+  --color-line: #2a2a2e; /* hairlines and borders */
+  --color-paper: #f3f1ea; /* main text, off-white */
+  --color-muted: #a6a39a; /* secondary text */
+  --color-lime: #c8ff2e; /* the one accent */
+  --color-danger: #ff6b5e; /* errors and "down" */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type */
+  --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --text-hero: clamp(3rem, 13vw, 9.5rem);
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.055em;
+  --text-headline: clamp(2.25rem, 7vw, 4.5rem);
+  --text-headline--line-height: 0.92;
+  --text-headline--letter-spacing: -0.045em;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.14em;
+
+  /* Spacing: 4px base step; gutter and section are layout-level steps. */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
+  --spacing-section: clamp(3rem, 9vw, 7rem);
+  --container-page: 80rem;
+
+  /* Radius */
+  --radius-chip: 999px;
+  --radius-card: 0.5rem;
+
+  /* Motion: short and snappy. */
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --duration-quick: 140ms;
+  --duration-enter: 360ms;
+  --default-transition-duration: var(--duration-quick);
+  --default-transition-timing-function: var(--ease-snap);
+  --animate-enter: enter var(--duration-enter) var(--ease-snap) both;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Tailwind has no theme namespace for durations, so the motion token gets its own utility. */
+@utility duration-quick {
+  transition-duration: var(--duration-quick);
+}
+
+@layer utilities {
+  /* Monospaced, equal-width digits for prices, stock and countdowns. */
+  .numeric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+}
+
+/* Respect the user's motion preference everywhere, including Tailwind transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
